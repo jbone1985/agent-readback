@@ -110,7 +110,7 @@ Set credentials in the environment (see [.env.example](.env.example)). Use **rea
 
 HubSpot properties can be given flat ({ "dealstage": "closedwon" }) or in HubSpot's native shape ({ "properties": { "dealstage": "closedwon" } }). Only the properties you check (plus a few common ones) are requested. Archived records count as missing.
 
-### Zendesk (Support API v2, OAuth bearer or email/token basic auth)
+### Zendesk (Support API v2, OAuth bearer or email/token basic auth) — Beta (unit-tested; pending live sandbox verification)
 
 | Action | Reads | Typical expected |
 | --- | --- | --- |
@@ -153,6 +153,23 @@ const result = await verifyAction({
 - Only MISMATCH is re-read. UNVERIFIABLE auth or configuration errors return immediately.
 - Transient HTTP failures (429, 5xx, network errors, timeouts) are retried separately with exponential backoff: httpRetry: { maxRetries: 2, baseDelayMs: 250, maxDelayMs: 5000 }. Retry-After is honored on 429.
 - attempts.reads and attempts.httpRequests in the result show how much work was done.
+
+## Live Smoke Test (5 minutes)
+
+Run real read-only checks against your own Stripe test account or HubSpot portal. The smoke test picks the most recent refund, customer or deal (or the ID you set), confirms a real `VERIFIED`, then runs an intentional wrong-value check to confirm `MISMATCH`, and checks that every receipt passes `verifyReceipt`.
+
+```bash
+STRIPE_API_KEY=rk_test_... npm run smoke
+```
+
+```bash
+HUBSPOT_ACCESS_TOKEN=... npm run smoke
+```
+
+- Optional IDs: `STRIPE_REFUND_ID`, `STRIPE_CHARGE_ID`, `STRIPE_CUSTOMER_ID`, `HUBSPOT_DEAL_ID`.
+- Live Stripe keys (`sk_live_`, `rk_live_`) are refused unless you add `-- --allow-live`.
+- With no credentials set, `npm run smoke` prints setup instructions and exits 0.
+- Only GET requests are made, and tokens are never printed.
 
 ## Configuration
 

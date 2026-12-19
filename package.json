@@ -46,7 +46,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "mcp": "node dist/mcp/server.js",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "smoke": "npm run build --silent && node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
