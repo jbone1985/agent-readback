@@ -7,3 +7,4 @@ coverage/
 *.jsonl
 *.log
 .DS_Store
+.stripe-test-key
