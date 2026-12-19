@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "agent-readback": {
+      "command": "npx",
+      "args": ["-y", "agent-readback-mcp"],
+      "env": {
+        "STRIPE_API_KEY": "rk_live_read_only_key",
+        "HUBSPOT_ACCESS_TOKEN": "pat_read_only_token",
+        "ZENDESK_SUBDOMAIN": "your-subdomain",
+        "ZENDESK_EMAIL": "agent@example.com",
+        "ZENDESK_API_TOKEN": "zendesk_api_token"
+      }
+    }
+  }
+}
